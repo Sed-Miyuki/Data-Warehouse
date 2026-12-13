@@ -4,31 +4,57 @@
 
 A SQL-based data warehouse designed to consolidate and transform raw CRM and ERP data into structured, analytics-ready datasets.
 
-The project implements a layered data processing architecture using MySQL, organizing data into Bronze, Silver, and Gold layers. It focuses on SQL-based ETL workflows, data cleansing, integration, dimensional modelling, and data quality validation.
+The project implements a layered data processing architecture using **MySQL**, organizing data into Bronze, Silver, and Gold layers. It focuses on SQL-based ETL workflows, data cleansing, integration, dimensional modelling, and data quality validation.
+
+## Key Features
+
+- **Data Ingestion:** Loading raw CRM and ERP datasets from CSV files into staging tables.
+- **ETL Development:** Implementing SQL-based data extraction, transformation, and loading workflows.
+- **Data Cleansing:** Handling duplicates, null values, inconsistent formats, and invalid records.
+- **Dimensional Modelling:** Designing customer and product dimensions alongside a sales fact view.
+- **Data Quality:** Implementing validation checks for uniqueness, data consistency, and referential integrity.
+- **Medallion Architecture:** Organizing data processing into Bronze, Silver, and Gold layers.
 
 ## Architecture
 
-The data warehouse follows the Medallion Architecture, consisting of three layers:
+The warehouse follows the Medallion Architecture, separating data processing into three logical layers:
 
-### 1. Bronze Layer – Raw Data Ingestion
+1. **Bronze Layer – Raw Data Ingestion:** Loads CRM and ERP datasets from CSV files into raw staging tables, preserving source data with minimal transformations.
+2. **Silver Layer – Data Cleansing and Transformation:** Cleans, standardizes, and integrates source datasets using SQL transformations.
+3. **Gold Layer – Analytical Data Models:** Organizes processed data into customer and product dimensions and a sales fact view for analytical queries.
 
-- Ingests CRM and ERP datasets from CSV files into raw staging tables.
-- Preserves source data with minimal transformations.
-- Maintains separate ingestion workflows for each source system.
+### Overall Data Architecture
 
-### 2. Silver Layer – Data Cleansing and Transformation
+The following diagram illustrates the data flow from source systems through the three warehouse layers.
 
-- Cleans and standardizes raw datasets.
-- Handles duplicate records, null values, and inconsistent data formats.
-- Applies business rules and transformations using SQL.
-- Integrates CRM and ERP datasets into consistent, structured tables.
+![Data Warehouse Architecture](assets/data_architecture.png)
 
-### 3. Gold Layer – Analytical Data Models
+[View Editable Architecture Diagram](assets/data_architechture.drawio)
 
-- Organizes processed data into analytical fact and dimension models.
-- Creates customer and product dimension tables.
-- Develops a sales fact view to support analytical queries and reporting.
-- Provides business-ready datasets for downstream analysis.
+### Data Models
+
+The Silver and Gold layers contain the following relational structures.
+
+**Silver Layer**
+
+Contains cleaned and integrated CRM and ERP datasets, maintaining source-aligned tables for customers, products, and sales transactions.
+
+![Silver Layer Data Model](assets/data_model_silver.png)
+
+[View Editable Silver Data Model](assets/data_model_silver.drawio)
+
+**Gold Layer**
+
+Contains the analytical data model organized around customer and product dimensions and a sales fact view, following a Star Schema approach.
+
+![Gold Layer Data Model](assets/data_model_gold.png)
+
+[View Editable Gold Data Model](assets/data_model_gold.drawio)
+
+For detailed explanations of the architecture, transformations, tables, and relationships, refer to:
+
+- [Architecture Documentation](architechture.md)
+- [Data Model Documentation](data_model.md)
 
 ## Technology Stack
 
@@ -42,19 +68,27 @@ The data warehouse follows the Medallion Architecture, consisting of three layer
 
 ## Key Implementation Details
 
-- Structured the warehouse into three logically separated databases representing the Bronze, Silver, and Gold layers.
+- Structured the warehouse into three separate MySQL databases representing the Bronze, Silver, and Gold layers.
 - Created database and table definitions using SQL DDL scripts.
 - Developed SQL scripts and stored procedures for data loading and transformation.
 - Used joins, window functions, conditional expressions, and aggregations for data cleansing and integration.
-- Designed analytical models using fact and dimension tables.
+- Designed analytical models using fact and dimension structures.
 - Implemented independent data quality checks for Silver and Gold layers.
+- Documented the overall architecture, data flow, and relationships between analytical objects.
 
 ## Project Structure
 
 ```text
 data_warehouse_project/
 ├── architechture.md
+├── data_model.md
 ├── assets/
+│   ├── data_architechture.drawio
+│   ├── data_architecture.png
+│   ├── data_model_gold.drawio
+│   ├── data_model_gold.png
+│   ├── data_model_silver.drawio
+│   └── data_model_silver.png
 ├── checks/
 │   ├── gold_quality_check.sql
 │   └── silver_quality_check.sql
@@ -67,7 +101,7 @@ data_warehouse_project/
 │       ├── cust_az12.csv
 │       ├── loc_a101.csv
 │       └── px_cat_g1v2.csv
-├── data_model.md
+├── LICENSE
 ├── readme.md
 └── src/
     ├── ddl_database.sql
@@ -126,5 +160,4 @@ CSV ingestion is performed separately from the transformation stored procedures.
 
 The CRM and ERP datasets are sourced from [Data With Baraa](https://www.datawithbaraa.com/).
 
-The warehouse implementation is based on and adapted from the educational SQL Data Warehouse project by [Data With Baraa](https://github.com/DataWithBaraa/sql-data-warehouse-project), with MySQL-specific implementation and project modifications.
-
+The project is an adapted implementation based on the educational SQL Data Warehouse project by [Data With Baraa](https://github.com/DataWithBaraa/sql-data-warehouse-project), with MySQL-specific implementation and project modifications.
